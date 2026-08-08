@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 可拖拽的顶部标题栏（原生窗口按钮由系统叠加在右上角） -->
+  <header class="titlebar">
+    <span class="titlebar-title">🍅 番茄钟</span>
+  </header>
+
+  <main>
+
+    <!-- 模式切换 -->
+    <nav class="modes" role="tablist">
+      <button class="mode-btn active" data-mode="focus" role="tab">专注</button>
+      <button class="mode-btn" data-mode="short" role="tab">短休息</button>
+      <button class="mode-btn" data-mode="long" role="tab">长休息</button>
+    </nav>
+
+    <!-- 计时圆环 -->
+    <div class="timer-wrap">
+      <svg class="ring" viewBox="0 0 260 260" aria-hidden="true">
+        <circle class="ring-bg" cx="130" cy="130" r="118"></circle>
+        <circle class="ring-fg" id="ringFg" cx="130" cy="130" r="118"></circle>
+      </svg>
+      <div class="timer-center">
+        <div class="phase-label" id="phaseLabel">专注</div>
+        <div class="time" id="timeDisplay">25:00</div>
+        <div class="cycle-dots" id="cycleDots" title="本轮已完成的专注次数（满 4 个进入长休息）"></div>
+      </div>
+    </div>
+
+    <!-- 当前任务 -->
+    <div class="current-task" id="currentTaskBox">
+      <span class="ct-label">正在专注</span>
+      <span class="ct-name" id="currentTaskName">未选择任务</span>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button class="ctrl-btn reset" id="resetBtn" title="重置本阶段">↺</button>
+      <button class="ctrl-btn start" id="startBtn">开 始</button>
+      <button class="ctrl-btn skip" id="skipBtn" title="跳过本阶段">⏭</button>
+    </div>
+
+    <!-- 任务清单 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>任务清单</h2>
+        <button class="text-btn" id="clearDoneBtn">清除已完成</button>
+      </div>
+      <form id="taskForm" autocomplete="off">
+        <input id="taskInput" type="text" placeholder="添加一个任务，回车确认…" maxlength="60">
+        <button type="submit" class="add-btn" title="添加任务">＋</button>
+      </form>
+      <ul id="taskList"></ul>
+      <p class="empty-hint" id="taskEmpty">还没有任务，添加一个吧 🍅</p>
+    </section>
+
+    <!-- 统计 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>今日统计</h2>
+      </div>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-num" id="statCount">0</div>
+          <div class="stat-label">今日番茄</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="statMinutes">0</div>
+          <div class="stat-label">专注分钟</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-label">累计番茄</div>
+        </div>
+      </div>
+      <div class="chart-box">
+        <svg class="week-chart" id="weekChart" viewBox="0 0 336 72" role="img"
+             aria-label="最近 7 天完成的番茄数条形图"></svg>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 设置按钮 -->
+  <button class="gear" id="settingsBtn" title="设置">⚙</button>
+
+  <!-- 设置弹层 -->
+  <div class="backdrop" id="settingsBackdrop" hidden>
+    <div class="settings" role="dialog" aria-label="设置">
+      <h2>设置</h2>
+      <div class="set-row">
+        <label for="setFocus">专注时长（分钟）</label>
+        <input type="number" id="setFocus" min="1" max="120" value="25">
+      </div>
+      <div class="set-row">
+        <label for="setShort">短休息（分钟）</label>
+        <input type="number" id="setShort" min="1" max="60" value="5">
+      </div>
+      <div class="set-row">
+        <label for="setLong">长休息（分钟）</label>
+        <input type="number" id="setLong" min="1" max="60" value="15">
+      </div>
+      <label class="switch-row">
+        <input type="checkbox" id="setAuto">
+        <span>阶段结束后自动开始下一阶段</span>
+      </label>
+      <label class="switch-row">
+        <input type="checkbox" id="setSound" checked>
+        <span>阶段结束提示音</span>
+      </label>
+      <label class="switch-row">
+        <input type="checkbox" id="setNotify" checked>
+        <span>系统通知</span>
+      </label>
+      <button class="done-btn" id="settingsDone">完成</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
